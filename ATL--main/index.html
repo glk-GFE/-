@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="率土之滨同盟数据库：识别游戏截图自动录入武勋与势力值，支持多用户同盟数据库、实时更新、任意两次时间的变化值对比与排序。" />
+  <meta name="keywords" content="率土之滨,同盟,武勋,势力值,OCR,数据统计,赛季考核" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:title" content="率土同盟数据库" />
+  <meta property="og:description" content="截图识别自动录入，多用户同盟数据库，实时更新与变化值对比。" />
+  <meta property="og:type" content="website" />
+  <title>率土同盟数据库｜武勋 / 势力值统计</title>
+  <link rel="stylesheet" href="styles.css?v=2026090120" />
+</head>
+<body>
+  <div class="bg-scene" aria-hidden="true">
+
+      <div class="scene-mist" aria-hidden="true"></div>
+      <div class="scene-bottom" aria-hidden="true">
+        <svg class="scene-svg" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1d0b0f" stop-opacity="0"/>
+              <stop offset="0.55" stop-color="#1d0b0f" stop-opacity="0.5"/>
+              <stop offset="1" stop-color="#150609" stop-opacity="0.96"/>
+            </linearGradient>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3a161c"/>
+              <stop offset="1" stop-color="#19080c"/>
+            </linearGradient>
+            <pattern id="teeth" width="96" height="24" patternUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="42" height="24" fill="url(#wallGrad)"/>
+            </pattern>
+          </defs>
+
+          <ellipse cx="800" cy="430" rx="980" ry="170" fill="#e0443c" opacity="0.16"/>
+
+          <path d="M0 460 L0 296 L170 216 L330 286 L510 188 L700 276 L880 178 L1070 266 L1260 202 L1440 274 L1600 232 L1600 460 Z" fill="#26090e"/>
+          <path d="M0 460 L0 372 L200 322 L420 376 L640 312 L880 378 L1120 318 L1360 374 L1600 336 L1600 460 Z" fill="#1f080c"/>
+
+          <rect x="0" y="392" width="1600" height="68" fill="url(#wallGrad)"/>
+          <rect x="0" y="368" width="1600" height="24" fill="url(#teeth)"/>
+
+          <g class="banner">
+            <rect x="264" y="182" width="6" height="192" fill="#2a0d12"/>
+            <path d="M270 184 L342 202 L270 226 Z" fill="#b3261e"/>
+          </g>
+          <g class="banner banner2">
+            <rect x="1330" y="172" width="6" height="202" fill="#2a0d12"/>
+            <path d="M1336 174 L1270 192 L1336 216 Z" fill="#b3261e"/>
+          </g>
+
+          <g fill="url(#wallGrad)">
+            <rect x="240" y="306" width="140" height="154"/>
+            <rect x="228" y="290" width="164" height="20"/>
+            <rect x="228" y="268" width="30" height="22"/>
+            <rect x="294" y="268" width="30" height="22"/>
+            <rect x="360" y="268" width="30" height="22"/>
+            <rect x="1228" y="306" width="140" height="154"/>
+            <rect x="1216" y="290" width="164" height="20"/>
+            <rect x="1216" y="268" width="30" height="22"/>
+            <rect x="1282" y="268" width="30" height="22"/>
+            <rect x="1348" y="268" width="30" height="22"/>
+          </g>
+
+          <rect x="0" y="300" width="1600" height="160" fill="url(#haze)"/>
+          <rect x="0" y="432" width="1600" height="28" fill="#120509"/>
+        </svg>
+      </div>
+
+      <div class="hero-general general-left" aria-hidden="true">
+        <span class="general-glyph">武</span>
+        <svg class="general-svg" viewBox="0 0 400 640" preserveAspectRatio="xMidYMax meet">
+          <g fill="#12060a">
+            <path d="M40 640 C0 500 20 360 100 300 L170 330 C110 400 130 520 170 640 Z"/>
+            <path d="M120 640 L118 440 C118 380 200 340 230 360 L248 460 C250 560 220 640 120 640 Z"/>
+            <path d="M150 350 C160 300 240 290 260 320 L252 380 C220 400 170 400 150 380 Z"/>
+            <circle cx="205" cy="240" r="38"/>
+            <path d="M165 242 C165 200 247 200 247 242 Z"/>
+            <path d="M205 202 C190 156 150 140 112 160 C152 164 178 184 196 218 Z"/>
+            <path d="M202 274 C196 340 240 380 296 398 C306 424 294 442 274 432 C226 410 184 370 180 326 Z"/>
+            <path d="M242 340 L306 372 L294 410 L248 392 Z"/>
+            <path d="M298 380 L344 110 L362 112 L324 382 Z"/>
+            <path d="M344 110 C320 56 258 48 226 82 C266 90 302 108 338 142 Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-general general-right" aria-hidden="true">
+        <span class="general-glyph">谋</span>
+        <svg class="general-svg" viewBox="0 0 400 640" preserveAspectRatio="xMidYMax meet">
+          <g fill="#12060a">
+            <path d="M360 640 C400 500 380 360 300 300 L230 330 C290 400 270 520 230 640 Z"/>
+            <path d="M280 640 L282 440 C282 380 200 340 170 360 L152 460 C150 560 180 640 280 640 Z"/>
+            <path d="M250 350 C240 300 160 290 140 320 L148 380 C180 400 230 400 250 380 Z"/>
+            <circle cx="195" cy="240" r="38"/>
+            <path d="M235 242 C235 200 153 200 153 242 Z"/>
+            <path d="M195 202 C180 150 136 126 96 140 C138 150 168 178 190 216 Z"/>
+            <path d="M195 202 C212 148 254 124 292 142 C252 152 224 178 202 216 Z"/>
+            <path d="M102 380 L56 110 L74 112 L110 382 Z"/>
+            <path d="M56 110 C80 56 142 48 174 82 C134 90 98 108 62 142 Z"/>
+            <path d="M60 110 L40 58 L62 58 Z"/>
+          </g>
+        </svg>
+      </div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow glow-a"></div>
+    <div class="bg-glow glow-b"></div>
+    <span class="ember" style="left:5%;width:4px;height:4px;animation-duration:16s;animation-delay:0s"></span>
+    <span class="ember" style="left:12%;width:6px;height:6px;animation-duration:19s;animation-delay:3s"></span>
+    <span class="ember" style="left:20%;width:3px;height:3px;animation-duration:13s;animation-delay:6s"></span>
+    <span class="ember" style="left:28%;width:5px;height:5px;animation-duration:22s;animation-delay:1.5s"></span>
+    <span class="ember" style="left:36%;width:4px;height:4px;animation-duration:17s;animation-delay:8s"></span>
+    <span class="ember" style="left:44%;width:7px;height:7px;animation-duration:20s;animation-delay:4s"></span>
+    <span class="ember" style="left:52%;width:3px;height:3px;animation-duration:14s;animation-delay:9s"></span>
+    <span class="ember" style="left:60%;width:5px;height:5px;animation-duration:18s;animation-delay:2s"></span>
+    <span class="ember" style="left:68%;width:4px;height:4px;animation-duration:21s;animation-delay:5s"></span>
+    <span class="ember" style="left:76%;width:6px;height:6px;animation-duration:16s;animation-delay:7s"></span>
+    <span class="ember" style="left:84%;width:3px;height:3px;animation-duration:19s;animation-delay:0.5s"></span>
+    <span class="ember" style="left:92%;width:5px;height:5px;animation-duration:15s;animation-delay:3.5s"></span>
+    <span class="ember" style="left:47%;width:4px;height:4px;animation-duration:23s;animation-delay:6.5s"></span>
+    <span class="ember" style="left:8%;width:6px;height:6px;animation-duration:20s;animation-delay:10s"></span>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <!-- 登录 -->
+  <section id="authView" class="auth-view">
+    <div class="auth-card">
+      <div class="brand-lockup">
+        <span class="brand-mark">率</span>
+        <div>
+          <h1>率土同盟数据库</h1>
+          <p>武勋 / 势力值统计 · 截图识别 · 实时更新</p>
+        </div>
+      </div>
+      <div class="auth-tabs">
+        <button id="tabLogin" class="active">登录</button>
+        <button id="tabSignup">注册</button>
+      </div>
+      <form id="authForm" class="auth-form">
+        <label>邮箱<input id="authEmail" type="email" required placeholder="you@example.com" autocomplete="username" /></label>
+        <label>密码<input id="authPassword" type="password" required minlength="6" placeholder="至少 6 位" autocomplete="current-password" /></label>
+        <label class="remember-row"><input type="checkbox" id="rememberMe" /> 记住账号和密码</label>
+        <button class="primary block" id="authSubmit" type="submit">登录</button>
+        <p id="authMsg" class="auth-msg"></p>
+        <div class="auth-forgot"><span id="forgotPassword">忘记密码？</span></div>
+      </form>
+      <div class="auth-divider"><span>或</span></div>
+      <button class="ghost block" id="authLocalDemo">进入本地演示模式（数据仅保存在本浏览器）</button>
+      <p class="auth-hint">注册账号即可使用多用户同盟数据库，数据实时共享。</p>
+    </div>
+  </section>
+
+  <!-- 主应用 -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand" id="homeBtn">
+        <span class="brand-mark">率</span>
+        <div><strong>率土同盟数据库</strong><small id="topSeason">武勋 / 势力值统计</small></div>
+      </div>
+      <div class="topbar-right">
+        <span id="topUser" class="top-user"></span>
+        <button id="signOutBtn" class="ghost small">退出</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 我的同盟 -->
+      <section id="homeView" class="view">
+
+        <section class="hero">
+          <div class="hero-inner">
+            <p class="eyebrow">STRATEGY · ALLIANCE · DATA</p>
+            <h1>率土同盟数据库</h1>
+            <p class="hero-sub">截图识别自动录入 · 同盟数据实时更新 · 武勋 / 势力 / 贡献排行与变化值对比</p>
+            <div class="hero-feedback">
+              <button id="openFeedback" class="ghost">💬 反馈区 · 提交意见</button>
+            </div>
+          </div>
+        </section>
+
+        
+        <div class="section-heading"><div><p class="eyebrow">ALLIANCE</p><h2>我的同盟</h2><p>创建一个同盟数据库，或通过邀请码加入盟友的同盟。</p></div></div>
+        <div class="home-grid">
+          <section class="panel">
+            <div class="panel-title"><h3>创建同盟</h3></div>
+            <form id="createForm" class="form-grid home-form">
+              <div class="form-fields">
+                <label>同盟名称 *<input id="createName" required placeholder="例如：纵横四海" /></label>
+                <label>赛季名称<input id="createSeason" placeholder="例如：征服赛季 · 太师乱汉" /></label>
+                <label>你的游戏昵称<input id="createGameName" placeholder="用于自动登记到盟员名单" /></label>
+              </div>
+              <div class="form-footer"><span></span><button class="primary" type="submit">创建同盟</button></div>
+            </form>
+          </section>
+          <section class="panel">
+            <div class="panel-title"><h3>加入同盟</h3></div>
+            <form id="joinForm" class="form-grid home-form">
+              <div class="form-fields">
+                <label>邀请码 *<input id="joinCode" required placeholder="8 位邀请码，例如 A1B2C3D4" style="text-transform:uppercase" /></label>
+                <label>你的游戏昵称<input id="joinGameName" placeholder="用于自动登记到盟员名单" /></label>
+              </div>
+              <div class="form-footer"><span></span><button class="primary" type="submit">加入同盟</button></div>
+            </form>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="panel-title"><h3>已加入的同盟</h3><span id="allianceCount" class="muted"></span></div>
+          <div id="allianceList" class="alliance-list"></div>
+        </section>
+      </section>
+
+      <!-- 同盟数据 -->
+      <section id="allianceView" class="view">
+        <div class="alliance-head">
+          <div>
+            <button id="backHome" class="ghost small">← 我的同盟</button>
+            <h2 id="allianceTitle">同盟</h2>
+            <p id="allianceMeta" class="muted"></p>
+          </div>
+          <div class="alliance-head-actions">
+            <span class="pill" id="rolePill">成员</span>
+            <button id="refreshBtn" class="ghost small">刷新</button>
+            <button id="settingsBtn" class="ghost small">同盟设置</button>
+          </div>
+        </div>
+
+        <nav class="tabs" id="allianceTabs">
+          <button class="active" data-view="dashboard">数据看板</button>
+          <button data-view="import">导入数据</button>
+          <button data-view="roster">成员数据</button>
+          <button data-view="compare">变化值对比</button>
+          <button data-view="charts">数据图表</button>
+          <button data-view="settings">同盟设置</button>
+        </nav>
+
+        <!-- 看板 -->
+        <section id="dashboardView" class="tab-view active">
+          <div class="metric-grid">
+            <article class="metric"><span>盟员数量</span><strong id="statPlayers">0</strong><small>已登记玩家</small></article>
+            <article class="metric accent"><span>武勋最高</span><strong id="statTopMerit">—</strong><small>全盟最新值最高</small></article>
+            <article class="metric"><span>势力最高</span><strong id="statTopPower">—</strong><small>全盟最新值最高</small></article>
+            <article class="metric"><span>记录总数</span><strong id="statRecords">0</strong><small>全部导入快照</small></article>
+          </div>
+          <div class="grid-two">
+            <section class="panel"><div class="panel-title"><div><p class="eyebrow">RANKING</p><h3>武勋排行榜</h3></div><span class="pill">实时</span></div><div id="meritRank" class="ranking"></div></section>
+            <section class="panel"><div class="panel-title"><div><p class="eyebrow">RANKING</p><h3>势力值排行榜</h3></div><span class="pill">实时</span></div><div id="powerRank" class="ranking"></div></section>
+          </div>
+        </section>
+
+        <!-- 导入 -->
+        <section id="importView" class="tab-view">
+          <div class="section-heading"><div><p class="eyebrow">OCR IMPORT</p><h2>截图识别，自动录入</h2><p>上传游戏截图，识别武勋与势力值。识别在浏览器本地进行，首次使用需联网加载中文识别组件；<b>请务必核对识别结果</b>。</p></div></div>
+          <div class="scan-layout">
+            <section class="panel uploader">
+              <div id="dropZone" class="drop-zone">
+                <input id="imageInput" type="file" accept="image/*" hidden />
+                <div class="upload-icon">⌁</div>
+                <h3>上传游戏截图</h3>
+                <p>拖入图片，或点击选择。建议使用「主公簿 / 势力」页面截图。</p>
+                <button id="chooseImage" class="secondary">选择截图</button>
+              </div>
+              <img id="preview" class="preview hidden" alt="待识别截图预览" />
+              <div id="ocrStatus" class="ocr-status">尚未选择截图</div>
+              <button id="runOcr" class="secondary full" disabled>开始识别</button>
+            </section>
+            <section class="panel">
+              <div class="panel-title"><h3>识别结果与录入</h3><button id="pasteText" class="ghost small">粘贴文字识别</button></div>
+              <div id="manualNote" class="ocr-text-note">无法识别时，可直接在下方手动填写。</div>
+              <div id="ocrTextWrap" class="hidden">
+                <textarea id="ocrText" rows="5" placeholder="把截图识别文字粘贴到这里，然后点击“从文字提取”自动填写武勋 / 势力值"></textarea>
+                <button type="button" id="parseText" class="ghost small" style="margin-top:8px">从文字提取字段</button>
+              </div>
+              <div id="importRoleNote" class="ocr-text-note"></div>
+              <form id="recordForm" class="form-grid">
+                <label>玩家 *<select id="recordPlayer" required></select></label>
+                <label>武勋<input id="recordMerit" type="number" min="0" step="1" placeholder="0" inputmode="numeric" /></label>
+                <label>势力值<input id="recordPower" type="number" min="0" step="1" placeholder="0" inputmode="numeric" /></label>
+                <label>贡献总量<input id="recordContribTotal" type="number" min="0" step="1" placeholder="0" inputmode="numeric" /></label>
+                <label>贡献周量<input id="recordContribWeek" type="number" min="0" step="1" placeholder="0" inputmode="numeric" /></label>
+                <label>记录时间 *<input id="recordTime" type="datetime-local" required /></label>
+                <label>来源<select id="recordSource"><option value="manual">手动录入</option><option value="ocr">截图识别</option></select></label>
+                <label class="wide">备注<input id="recordNote" placeholder="例如：开荒期 / 州战前 / 结算前" /></label>
+                <div class="wide form-footer"><span></span><button class="primary" type="submit">保存这条记录</button></div>
+              </form>
+            </section>
+          </div>
+          <section class="panel" style="margin-top:16px">
+            <div class="panel-title"><div><p class="eyebrow">VIDEO OCR</p><h3>视频识别 · 录屏批量导入</h3></div></div>
+            <p class="muted">上传玩家数据的录屏（建议缓慢滚动成员列表，确保每行完整出现），系统会自动均匀抽帧识别并合并成成员列表，无需手动设置参数。</p>
+            <div class="video-tools">
+              <input id="videoInput" type="file" accept="video/*" hidden />
+              <button id="chooseVideo" class="secondary">选择视频</button>
+                        <button id="runVideoOcr" class="primary" disabled>开始识别视频</button>
+            </div>
+            <video id="videoPreview" class="preview hidden" muted playsinline preload="auto"></video>
+            <div id="videoStatus" class="ocr-status">尚未选择视频</div>
+          </section>
+          <section class="panel" style="margin-top:16px">
+            <div class="panel-title"><div><p class="eyebrow">TABLE IMPORT</p><h3>Excel / CSV 表格导入</h3></div></div>
+            <p class="muted">仅盟主 / 管理员可用。上传 .xlsx / .xls / .csv，表头需包含：成员（或玩家名）、武勋、势力值、贡献总量、贡献周量（可缺省部分列）。</p>
+            <div class="video-tools">
+              <input id="sheetInput" type="file" accept=".xlsx,.xls,.csv" hidden />
+              <button id="chooseSheet" class="secondary">选择文件</button>
+              <span id="sheetStatus" class="ocr-status">尚未选择文件</span>
+            </div>
+          </section>
+          <section id="batchPanel" class="panel hidden" style="margin-top:16px">
+            <div class="panel-title"><h3>识别到成员列表（多行）</h3><span id="batchSummary" class="muted"></span></div>
+            <p class="muted">自动识别可能有误，请逐行核对名字与数值后再保存；未匹配到的名字会作为新玩家加入。</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>玩家名称</th><th>武勋（功勋）</th><th>势力值</th><th>贡献总量</th><th>贡献周量</th><th></th></tr></thead>
+                <tbody id="batchBody"></tbody>
+              </table>
+            </div>
+            <div class="form-footer" style="margin-top:12px"><span></span><button id="batchSaveBtn" class="primary">批量保存</button></div>
+          </section>
+        </section>
+
+        <!-- 成员数据 -->
+        <section id="rosterView" class="tab-view">
+          <div class="section-heading split">
+            <div><p class="eyebrow">ROSTER</p><h2>成员数据与排序</h2><p>点击表头可排序。变化值按下方选定的两次时间计算：取「结束时间点之前最近一次」减去「起始时间点之前最近一次」的快照值。</p></div>
+            <button id="addPlayerBtn" class="primary">+ 新增玩家</button>
+          </div>
+          <section class="panel table-panel">
+            <div class="table-tools change-tools">
+              <span>变化值区间：</span>
+              <input id="deltaStart" type="datetime-local" title="起始时间" />
+              <span class="muted">→</span>
+              <input id="deltaEnd" type="datetime-local" title="结束时间" />
+              <select id="deltaPreset">
+                <option value="1d">前一天（默认）</option>
+                <option value="season">全赛季（最早→最新）</option>
+                <option value="7d">最近 7 天</option>
+                <option value="30d">最近 30 天</option>
+                <option value="custom">自定义时间</option>
+              </select>
+              <input id="playerSearch" placeholder="搜索昵称 / 团组" />
+              <button id="exportCsvBtn" class="ghost small">导出 CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table id="rosterTable">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th data-sort="game_name">玩家</th>
+                    <th data-sort="team">团组</th>
+                    <th data-sort="latest_merit">最新武勋</th>
+                    <th data-sort="latest_power">最新势力值</th>
+                    <th data-sort="latest_contrib_total">最新贡献总量</th>
+                    <th data-sort="latest_contrib_week">最新贡献周量</th>
+                    <th data-sort="delta_merit">Δ武勋</th>
+                    <th data-sort="delta_power">Δ势力值</th>
+                    <th data-sort="delta_contrib_total">Δ贡献总量</th>
+                    <th data-sort="delta_contrib_week">Δ贡献周量</th>
+                    <th data-sort="count">记录数</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="rosterBody"></tbody>
+              </table>
+            </div>
+            <div class="table-foot" id="rosterSummary"></div>
+          </section>
+        </section>
+
+        <!-- 变化值对比 -->
+        <section id="compareView" class="tab-view">
+          <div class="section-heading"><div><p class="eyebrow">DELTA</p><h2>变化值对比</h2><p>选择「全选」查看全体成员，或选择单个玩家；表格与成员数据格式一致，绿色达标、红色未达标。</p></div></div>
+          <section class="panel">
+            <div class="compare-select">
+              <label>选择玩家<select id="comparePlayer"></select></label>
+              
+              <div id="compareRange" class="compare-tools">
+                <div class="compare-select">
+                  <label>时间范围<select id="comparePreset"><option value="1d">前一天</option><option value="7d">近7天</option><option value="30d">近30天</option><option value="season">全赛季</option><option value="custom">自定义</option></select></label>
+                  </div>
+                <div id="compareCustomRange" class="compare-select hidden">
+                  <label>起始时间<input id="compareRangeStart" type="datetime-local" /></label>
+                  <span class="muted">→</span>
+                  <label>结束时间<input id="compareRangeEnd" type="datetime-local" /></label>
+                </div>
+                </div>
+            </div>
+            <div id="compareResult" class="compare-result"></div>
+          </section>
+          <section class="panel table-panel">
+            <div class="panel-title"><h3>该玩家的历史快照</h3><div class="chart-controls"><span id="compareCount" class="muted"></span><button id="exportRecordsCsv" class="ghost small">导出该玩家记录 CSV</button></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>记录时间</th><th>武勋</th><th>势力值</th><th>贡献总量</th><th>贡献周量</th><th>来源</th><th>备注</th><th></th></tr></thead>
+                <tbody id="compareRecords"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- 数据图表 -->
+        <section id="chartsView" class="tab-view">
+          <div class="section-heading"><div><p class="eyebrow">CHARTS</p><h2>数据图表</h2><p>直观查看全盟武勋 / 势力值排行，以及单个玩家随时间的成长趋势。</p></div></div>
+          <section class="panel">
+            <div class="panel-title"><h3>成员排行</h3><div class="chart-controls">
+              <select id="chartMetric"><option value="merit">武勋</option><option value="power">势力值</option><option value="contrib_total">贡献总量</option><option value="contrib_week">贡献周量</option></select>
+              <select id="chartTop"><option value="10">前 10 名</option><option value="20">前 20 名</option><option value="0">全部</option></select>
+            </div></div>
+            <div class="chart-wrap"><canvas id="rankChart"></canvas></div>
+          </section>
+          <section class="panel">
+            <div class="panel-title"><h3>玩家成长趋势</h3><select id="chartPlayer"></select></div>
+            <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+          </section>
+        </section>
+
+        <!-- 设置 -->
+        <section id="settingsView" class="tab-view">
+          <div class="grid-two">
+            <section class="panel">
+              <div class="panel-title"><h3>同盟信息</h3></div>
+              <form id="allianceSettingsForm" class="form-grid">
+                <label>同盟名称<input id="settingsName" required /></label>
+                <label>赛季名称<input id="settingsSeason" /></label>
+                <label>邀请码<input id="settingsInvite" readonly style="text-transform:uppercase" /><button type="button" id="copyInvite" class="ghost small">复制</button></label>
+                <div class="wide form-footer"><span></span><button class="primary" type="submit">保存修改</button></div>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-title"><h3>同盟成员（账号权限）</h3></div>
+              <p class="muted">这里显示已通过邀请码加入的账号。盟主可将成员设为管理员。</p>
+              <div id="memberManage" class="member-manage"></div>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="panel-title"><h3>考核阈值（变化值达标线）</h3></div>
+            <p class="muted">设置各项“增长值”达标线（例如武勋增长 20000）。达标显示绿色，未达标显示红色；填 0 表示不启用该阈值。</p>
+            <div class="form-grid">
+              <label>武勋增长阈值<input id="thMerit" type="number" min="0" step="1" placeholder="0" inputmode="numeric" /></label>
+              <label>势力增长阈值<input id="thPower" type="number" min="0" step="1" placeholder="0" inputmode="numeric" /></label>
+              <label>总贡献增长阈值<input id="thContribTotal" type="number" min="0" step="1" placeholder="0" inputmode="numeric" /></label>
+              <label>周贡献增长阈值<input id="thContribWeek" type="number" min="0" step="1" placeholder="0" inputmode="numeric" /></label>
+              <div class="wide form-footer"><span></span><button type="button" id="saveThresholdBtn" class="primary">保存阈值</button></div>
+            </div>
+          </section>
+          <section class="panel danger-panel">
+            <div class="panel-title"><h3>危险操作</h3></div>
+            <button id="leaveAllianceBtn" class="danger">退出同盟</button>
+            <button id="deleteAllianceBtn" class="danger">删除同盟（仅盟主）</button>
+          </section>
+        </section>
+      </section>
+    </main>
+  </div>
+
+    <!-- 反馈区弹窗 -->
+  <div id="feedbackOverlay" class="feedback-overlay hidden">
+    <div class="feedback-panel">
+      <div class="feedback-head">
+        <div><p class="eyebrow">FEEDBACK</p><h3>反馈区</h3></div>
+        <div class="feedback-head-right">
+          <div class="fb-sort">
+            <button id="fbSortNew" class="active">最新</button>
+            <button id="fbSortHot">热度</button>
+          </div>
+          <button id="closeFeedback" class="ghost small">关闭</button>
+        </div>
+      </div>
+      <div class="feedback-list" id="feedbackList"><div class="muted" style="text-align:center;padding:24px">加载中…</div></div>
+      <div class="feedback-form">
+        <div class="feedback-form-row">
+          <input id="fbNickname" placeholder="昵称（默认：匿名玩家）" maxlength="20" />
+          <button id="fbSubmit" class="primary">发布</button>
+        </div>
+        <textarea id="fbContent" placeholder="写下你的建议或反馈，让我们一起优化网站…" rows="2" maxlength="500"></textarea>
+        <div id="fbReplyHint" class="muted hidden"></div>
+      </div>
+    </div>
+  </div>
+  <button id="feedbackFloat" class="feedback-float" title="反馈区">💬<span>反馈</span></button>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="config.js?v=2026090120"></script>
+  <script src="ocr.js?v=2026090120"></script>
+  <script src="store.js?v=2026090120"></script>
+  <script src="app.js?v=2026090120"></script>
+</body>
+</html>
